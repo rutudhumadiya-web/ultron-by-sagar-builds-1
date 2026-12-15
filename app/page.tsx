@@ -25,7 +25,8 @@ export default function Home() {
       console.log('User said:', transcript);
     };
 
-    recognition.onerror = () => {
+    recognition.onerror = (event: any) => {
+      console.error('Speech recognition error:', event.error);
       setIsListening(false);
     };
   };
